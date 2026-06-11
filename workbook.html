@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كتيّب المشارك · الذكاء الاصطناعي من الصفر إلى أدوات حقيقية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2EFE7; --bg-alt:#E7E0D2; --ink:#1C1A17; --muted:#6B675E; --line:#DAD3C4; --card:#FCFBF7;
+  --clay:#D97757; --clay-deep:#BD5D3A; --amber:#E8A86A; --free:#3E8E5A; --pro:#2F77C0; --max:#8A63B8;
+  --font:'IBM Plex Sans Arabic',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace; --grad:linear-gradient(120deg,var(--clay),var(--amber));
+}
+*{ box-sizing:border-box; } body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); line-height:1.6; }
+.wrap{ max-width:880px; margin:0 auto; padding:48px 28px 120px; }
+header.cover{ background:radial-gradient(120% 120% at 85% 10%,#2A2420,#14120F); color:#F7F3EC; border-radius:22px; padding:40px 36px; }
+header .kick{ color:var(--amber); font-weight:600; font-size:.8rem; letter-spacing:.05em; }
+header h1{ margin:.2em 0 .1em; font-size:2rem; line-height:1.25; }
+header h1 .g{ background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+header p{ color:#D8CFC2; margin:.3em 0 0; font-size:.95rem; }
+header .meta{ margin-top:1em; font-size:.78rem; color:#C9BFB0; border-top:1px solid rgba(255,255,255,.12); padding-top:.7em; }
+h2.sec{ font-size:1.5rem; margin:2.4em 0 .2em; padding-bottom:.2em; border-bottom:3px solid transparent; border-image:var(--grad) 1; display:inline-block; }
+.daytag{ display:inline-block; background:var(--clay); color:#fff; font-size:.7rem; font-weight:600; padding:.2em .7em; border-radius:999px; margin-top:2.2em; }
+h3.step{ font-size:1.12rem; margin:1.4em 0 .3em; color:var(--clay-deep); }
+p.lead{ color:var(--muted); margin:.2em 0 .6em; }
+ul.clean{ list-style:none; padding:0; margin:.4em 0; }
+ul.clean li{ padding:.25em 0; padding-right:1.4em; position:relative; }
+ul.clean li::before{ content:"◆"; position:absolute; right:0; color:var(--clay); font-size:.7em; top:.65em; }
+ol.frame{ counter-reset:n; list-style:none; padding:0; }
+ol.frame li{ counter-increment:n; position:relative; padding:.35em 0; padding-right:2.6em; }
+ol.frame li::before{ content:counter(n); position:absolute; right:0; top:.25em; width:1.7em; height:1.7em; background:var(--grad); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85em; }
+ol.frame b{ color:var(--clay-deep); }
+.prompt{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin:.8em 0 1.2em; }
+.prompt .plabel{ font-weight:600; color:var(--clay-deep); font-size:.95rem; margin-bottom:.5em; display:flex; align-items:center; gap:.5em; }
+.prompt .plabel .ic{ color:var(--clay); }
+.pline{ display:flex; gap:10px; align-items:stretch; margin:.45em 0; }
+.pline .ptext{ flex:1; background:var(--bg); border:1px dashed var(--line); border-radius:10px; padding:12px 14px; font-family:var(--mono); font-size:.82rem; white-space:pre-wrap; margin:0; line-height:1.7; }
+.pline .ptext.ltr{ direction:ltr; text-align:left; }
+.copy{ flex:0 0 auto; align-self:flex-start; background:var(--clay); color:#fff; border:0; border-radius:9px; padding:9px 14px; font-family:var(--font); font-weight:600; font-size:.78rem; cursor:pointer; white-space:nowrap; transition:background .2s; }
+.copy:hover{ background:var(--clay-deep); }
+.copy.done{ background:var(--free); }
+.langtag{ flex:0 0 auto; align-self:flex-start; font-size:.62rem; color:var(--muted); width:34px; padding-top:11px; }
+.pill{ display:inline-flex; align-items:center; gap:.4em; padding:.12em .6em; border-radius:999px; font-size:.66rem; font-weight:600; color:#fff; }
+.pill::before{ content:""; width:.5em; height:.5em; border-radius:50%; background:rgba(255,255,255,.9); }
+.pill.free{ background:var(--free);} .pill.pro{ background:var(--pro);} .pill.max{ background:var(--max);}
+table{ width:100%; border-collapse:collapse; font-size:.85rem; margin:.6em 0 1em; }
+th,td{ border-bottom:1px solid var(--line); padding:.55em .6em; text-align:right; }
+thead th{ background:var(--clay); color:#fff; }
+thead th:first-child{ border-radius:0 8px 0 0;} thead th:last-child{ border-radius:8px 0 0 0;}
+.callout{ background:var(--bg-alt); border-right:5px solid var(--clay); border-radius:10px; padding:12px 16px; margin:1em 0; font-size:.9rem; }
+.callout b{ color:var(--clay-deep); }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+.card h4{ margin:0 0 .3em; color:var(--clay-deep); font-size:.98rem; }
+.card p{ margin:0; font-size:.82rem; color:var(--muted); }
+.toc{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 22px; margin-top:24px; }
+.toc a{ color:var(--clay-deep); text-decoration:none; } .toc a:hover{ text-decoration:underline; }
+.toc ol{ margin:.3em 0; padding-right:1.2em; }
+@media(max-width:640px){ .grid2{ grid-template-columns:1fr; } .pline{ flex-direction:column; } .langtag{ width:auto; padding-top:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <div class="kick">كتيّب المشارك · يومان</div>
+  <h1>الذكاء الاصطناعي<br>من الصفر إلى <span class="g">أدوات حقيقية</span></h1>
+  <p>افتح هذا الكتيّب أثناء الدورة. كل برومبت في صندوق مستقل — اضغط «نسخ» والصقه في Claude أو ChatGPT.</p>
+  <div class="meta">تقديم: موسى السوطري · باستخدام Claude و ChatGPT · كل برومبت متوفّر بالعربية والإنجليزية</div>
+</header>
+
+<div class="toc">
+  <b>المحتويات</b>
+  <ol>
+    <li><a href="#frame">إطار التخطيط (الأسئلة الخمسة)</a></li>
+    <li><a href="#day1">اليوم الأول — الأدوات الأولى والمساعد الشخصي</a></li>
+    <li><a href="#handout">جدول المقابلة: Claude ↔ ChatGPT</a></li>
+    <li><a href="#day2">اليوم الثاني — الموصّلات، الموقع، والأتمتة</a></li>
+    <li><a href="#validate">قائمة التحقّق من النتائج</a></li>
+    <li><a href="#tiers">دليل المجاني والمدفوع</a></li>
+  </ol>
+</div>
+
+<h2 class="sec" id="frame">إطار التخطيط — الأسئلة الخمسة</h2>
+<p class="lead">قبل أن تطلب أي شيء، أجب على هذه الأسئلة. هذا ما يفرّق نتيجة حقيقية عن طلب عشوائي.</p>
+<ol class="frame">
+  <li><b>الهدف:</b> ما المخرَج الذي أريده بالضبط؟</li>
+  <li><b>الجمهور:</b> لمن هذا المخرَج؟</li>
+  <li><b>المدخلات:</b> ما المعلومات والملفات التي بحوزتي؟</li>
+  <li><b>الخطوات:</b> ما الخطوات للوصول إليه؟</li>
+  <li><b>معيار الجودة:</b> كيف يبدو العمل «الجيّد»؟</li>
+</ol>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> برومبت التخطيط — دع الذكاء يخطّط معك</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">ساعدني أخطّط قبل أن نبدأ.
+هدفي: [اكتب هدفك].
+الجمهور: [لمن].
+المعلومات المتوفّرة لديّ: [اذكرها].
+اقترح لي الخطوات ومعيارًا لجودة النتيجة، ثم اسألني عمّا ينقصك قبل أن تبدأ.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">Help me plan before we start.
+My goal: [your goal].
+Audience: [who].
+Information I have: [list it].
+Propose the steps and a quality bar for the result, then ask me for anything missing before you begin.</pre></div>
+</div>
+
+<span class="daytag">اليوم الأول</span>
+<h2 class="sec" id="day1">الأدوات الأولى والمساعد الشخصي</h2>
+
+<h3 class="step">أ · اجعل الذكاء يكتب البرومبت لك (ميتا-برومبت)</h3>
+<p class="lead">أقوى خدعة: بدل أن تتعب في الصياغة، اطلب منه أن يصوغ الطلب ثم ينفّذه.</p>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> ميتا-برومبت</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">اكتب لي أفضل برومبت (تعليمات) للحصول على [النتيجة التي أريدها].
+اجعله واضحًا ومنظّمًا، ثم نفّذه مباشرة.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">Write me the best prompt to get [the result I want].
+Make it clear and structured, then run it directly.</pre></div>
+</div>
+
+<h3 class="step">ب · أداة كتابة الرسائل والبريد</h3>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> من نقاط ← رسالة جاهزة</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">أنت كاتب محترف. حوّل النقاط التالية إلى [بريد / رسالة] بنبرة [مهذّبة / ودّية / رسمية].
+النقاط: [اكتب نقاطك].
+أعطني نسخة قصيرة وأخرى أطول.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">You are a professional writer. Turn the following points into an [email / message] with a [polite / friendly / formal] tone.
+Points: [your points].
+Give me one short version and one longer version.</pre></div>
+</div>
+
+<h3 class="step">ج · أداة التلخيص</h3>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> نص طويل ← خلاصة</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">لخّص النص التالي في [٥] نقاط رئيسية، ثم اكتب جملة واحدة تلخّص الفكرة العامة.
+النص: [الصق النص هنا].</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">Summarize the following text in [5] key points, then write one sentence capturing the main idea.
+Text: [paste the text here].</pre></div>
+</div>
+
+<h3 class="step">د · مساعدك الشخصي (Project) — اختر نسختك</h3>
+<p class="lead">انسخ التعليمات المناسبة، وأنشئ بها مشروعًا (Project) في Claude، أو GPT مخصّصًا في ChatGPT، ثم ارفع ملفًا مرجعيًا.</p>
+<div class="prompt">
+  <div class="plabel">🎓 نسخة الطالب — تعليمات المساعد</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">أنت مساعد مذاكرة لي. تخصّصي: [مادتك / مجالك].
+ساعدني في: تلخيص المواد، شرح المفاهيم الصعبة ببساطة، وتوليد أسئلة تدريبية مع إجاباتها.
+استخدم العربية، وكن مختصرًا وعمليًا.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">You are my study assistant. My field: [your subject].
+Help me: summarize materials, explain hard concepts simply, and generate practice questions with answers.
+Be concise and practical.</pre></div>
+</div>
+<div class="prompt">
+  <div class="plabel">💼 نسخة الموظّف — تعليمات المساعد</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">أنت مساعد كتابة في عملي. مجال عملي: [مجالك]. أسلوبي: [وصف مختصر لنبرتك].
+ساعدني في صياغة الرسائل والمستندات والردود بنبرة احترافية متّسقة مع أسلوبي.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">You are my writing assistant at work. My field: [your field]. My style: [short tone description].
+Help me draft emails, documents, and replies in a professional tone consistent with my style.</pre></div>
+</div>
+<div class="prompt">
+  <div class="plabel">🚀 نسخة الريادي — تعليمات المساعد</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">أنت مساعد لمشروعي. المشروع: [وصف المشروع]. الجمهور المستهدف: [من هم].
+ساعدني في المحتوى التسويقي وردود العملاء بالاعتماد على المستند المرفق.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">You are an assistant for my business. The business: [description]. Target audience: [who].
+Help me with marketing content and customer replies based on the attached document.</pre></div>
+</div>
+
+<h2 class="sec" id="handout">جدول المقابلة: Claude ↔ ChatGPT</h2>
+<p class="lead">القدرة نفسها باسمين مختلفين — تعلّمها مرّة، واستخدمها في أيّ أداة.</p>
+<table>
+  <thead><tr><th>ماذا تفعل</th><th>في Claude</th><th>في ChatGPT</th><th>الفئة</th></tr></thead>
+  <tbody>
+    <tr><td>مساحة عمل دائمة بتعليمات وملفات</td><td>Projects</td><td>Projects / GPTs</td><td><span class="pill pro">Pro</span></td></tr>
+    <tr><td>ربط الذكاء بأدواتك وبياناتك</td><td>Connectors (MCP)</td><td>Connectors</td><td><span class="pill free">مجاني</span></td></tr>
+    <tr><td>تنفيذ مهام متعددة الخطوات</td><td>Cowork</td><td>Agent mode</td><td><span class="pill pro">Pro</span></td></tr>
+    <tr><td>تشغيل مهمة حسب جدول</td><td>Routines</td><td>Tasks</td><td><span class="pill pro">Pro</span></td></tr>
+    <tr><td>سطح بناء تفاعلي</td><td>Artifacts</td><td>Canvas</td><td><span class="pill free">مجاني</span></td></tr>
+    <tr><td>تشغيل كود وتحليل بيانات</td><td>Code execution</td><td>Code Interpreter</td><td><span class="pill free">مجاني</span></td></tr>
+    <tr><td>تذكّرك عبر المحادثات</td><td>Memory</td><td>Memory</td><td><span class="pill free">مجاني</span></td></tr>
+  </tbody>
+</table>
+
+<span class="daytag">اليوم الثاني</span>
+<h2 class="sec" id="day2">الموصّلات، الموقع، والأتمتة</h2>
+
+<h3 class="step">أ · بطاقة وصفة: تفعيل موصّل (Connector) <span class="pill free">مجاني</span></h3>
+<p class="lead">طريقة التفعيل (افعلها على جهازك لاحقًا):</p>
+<ul class="clean">
+  <li>افتح Claude ← الإعدادات ← <b>Connectors</b> (الموصّلات).</li>
+  <li>اختر الخدمة (مثل Google Workspace) واضغط «ربط» ثم وافق على الأذونات.</li>
+  <li>ارجع للمحادثة، وجرّب البرومبت التالي.</li>
+</ul>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> استخدام موصّل Google</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">بالاعتماد على Google Drive / التقويم المتّصل، ابحث عن [الملف / الموضوع] ولخّص أهم نقاطه.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">Using the connected Google Drive / Calendar, find [file / topic] and summarize its key points.</pre></div>
+</div>
+
+<h3 class="step">ب · اِبنِ موقعًا بلا كود (Artifact) <span class="pill free">مجاني</span></h3>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> موقع صفحة واحدة</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">ابنِ لي صفحة ويب واحدة (HTML) كـ Artifact.
+الغرض: [مثلًا صفحة شخصية / صفحة مشروع / صفحة فعالية].
+الأقسام المطلوبة: [مثلًا عنوان، نبذة، خدمات، تواصل].
+الأسلوب: [الألوان / الطابع].
+اجعلها متجاوبة وجاهزة للعرض.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">Build me a single web page (HTML) as an Artifact.
+Purpose: [e.g. personal page / business page / event page].
+Sections needed: [e.g. headline, about, services, contact].
+Style: [colors / vibe].
+Make it responsive and presentation-ready.</pre></div>
+</div>
+
+<h3 class="step">ج · خط عمل / أتمتة قابلة لإعادة الاستخدام</h3>
+<p class="lead">اكتب وصفتك مرّة، واحفظها كمشروع — ثم شغّلها على أي مدخلات جديدة.</p>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> وصفة روتين متكرّر</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">هذا روتين متكرّر سأعيد استخدامه.
+المدخلات: [ما الذي سأعطيه في كل مرة].
+الخطوات: ١) [...] ٢) [...] ٣) [...].
+المخرَج المطلوب: [الوصف] بصيغة [جدول / قائمة].
+نفّذه الآن على المدخلات التالية: [الصق مدخلاتك].</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">This is a repeatable routine I will reuse.
+Inputs: [what I'll provide each time].
+Steps: 1) [...] 2) [...] 3) [...].
+Desired output: [description] in [table / list] format.
+Run it now on the following input: [paste your input].</pre></div>
+</div>
+
+<h2 class="sec" id="validate">قائمة التحقّق من النتائج</h2>
+<div class="callout">الذكاء الاصطناعي <b>مساعد ذكي، لا مصدر نهائي.</b> راجِع دائمًا قبل الاعتماد على النتيجة.</div>
+<div class="prompt">
+  <div class="plabel"><span class="ic">▶</span> برومبت التحقّق الذاتي</div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">نسخ ⧉</button><span class="langtag">ع</span><pre class="ptext">راجع إجابتك السابقة: ما الذي قد يكون خاطئًا أو غير دقيق فيها؟
+اذكر مصادرك إن وُجدت، وحدّد بوضوح ما الذي يحتاج تحقّقًا بشريًا.</pre></div>
+  <div class="pline"><button class="copy" onclick="copyPrompt(this)">Copy ⧉</button><span class="langtag">EN</span><pre class="ptext ltr">Review your previous answer: what might be wrong or inaccurate?
+Cite your sources if any, and clearly flag what needs human verification.</pre></div>
+</div>
+<ul class="clean">
+  <li>هل الأرقام والحقائق الحسّاسة صحيحة؟ تحقّق منها بنفسك.</li>
+  <li>هل هناك ادعاء بلا مصدر؟ اطلب المصدر.</li>
+  <li>هل المعلومة حديثة؟ قد تكون قديمة أو مُختلَقة (هلوسة).</li>
+</ul>
+
+<h2 class="sec" id="tiers">دليل المجاني والمدفوع</h2>
+<div class="grid2">
+  <div class="card"><h4><span class="pill free">ابقَ مجانيًا</span></h4><p>المحادثة، البرومبت، Artifacts، الموقع، الموصّلات، المهارات. يكفي معظم الناس.</p></div>
+  <div class="card"><h4><span class="pill pro">رقِّ إلى Pro · ٢٠$</span></h4><p>عند الحاجة إلى Cowork، Projects، الروتينات، Dispatch — أي العمل الوكيل.</p></div>
+  <div class="card"><h4><span class="pill max">Max فقط إن…</span></h4><p>كنت تستخدمه بكثافة يوميًا وتريد حدودًا أعلى. ليست ميزات جديدة.</p></div>
+  <div class="card"><h4>تذكّر</h4><p>كل قدرة: اسأل — هل تتوفّر في النماذج الأخرى؟ ومجانية أم مدفوعة؟</p></div>
+</div>
+
+<div class="callout" style="text-align:center;">أنت الآن <b>أبعد من المحادثة</b>. 🎉</div>
+
+</div>
+<script>
+function copyPrompt(btn){
+  var line = btn.closest('.pline');
+  var txt = line.querySelector('.ptext').innerText;
+  navigator.clipboard.writeText(txt).then(function(){
+    var orig = btn.textContent;
+    btn.textContent = '✓ نُسخ';
+    btn.classList.add('done');
+    setTimeout(function(){ btn.textContent = orig; btn.classList.remove('done'); }, 1500);
+  });
+}
+</script>
+</body>
+</html>

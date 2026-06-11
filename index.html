@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الذكاء الاصطناعي من الصفر إلى أدوات حقيقية — مواد الدورة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EFE7;--ink:#1C1A17;--ink-deep:#14120F;--muted:#6B675E;--line:#DAD3C4;--card:#FCFBF7;--clay:#D97757;--clay-deep:#BD5D3A;--amber:#E8A86A;--plum:#7A5AA6;--teal:#2E8C8C;--font:'IBM Plex Sans Arabic',system-ui,sans-serif;--grad:linear-gradient(120deg,var(--clay),var(--amber));}
+*{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6;}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px 80px;}
+header{background:radial-gradient(120% 120% at 85% 0%,#2A2420,var(--ink-deep));color:#F7F3EC;border-radius:0 0 26px 26px;padding:46px 30px 40px;position:relative;overflow:hidden;margin-bottom:26px;}
+.blob{position:absolute;border-radius:50%;filter:blur(55px);opacity:.5;}
+.b1{width:300px;height:300px;background:var(--clay);top:-80px;left:-40px;}
+.b2{width:240px;height:240px;background:var(--plum);bottom:-90px;right:-30px;opacity:.4;}
+header .in{position:relative;z-index:2;max-width:680px;margin:0 auto;}
+.kick{color:var(--amber);font-weight:600;font-size:.82rem;letter-spacing:.05em;}
+header h1{margin:.2em 0 .15em;font-size:1.95rem;line-height:1.25;color:#fff;}
+header h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+header p{color:#D8CFC2;margin:0;font-size:.95rem;}
+header .meta{margin-top:1em;font-size:.78rem;color:#C9BFB0;}
+.lead{max-width:680px;margin:0 auto;}
+h2.sec{font-size:1.05rem;color:var(--clay-deep);margin:1.6em 0 .4em;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+a.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(217,119,87,.16);}
+a.card::after{content:"";position:absolute;top:0;right:0;height:100%;width:6px;background:var(--grad);}
+a.card .ic{font-size:1.5rem;}
+a.card h3{margin:.3em 0 .15em;font-size:1.05rem;}
+a.card p{margin:0;font-size:.82rem;color:var(--muted);}
+a.card.full{grid-column:1 / -1;background:linear-gradient(150deg,rgba(217,119,87,.13),var(--card));border-color:var(--clay);}
+.note{background:#E7E0D2;border-radius:12px;padding:12px 16px;font-size:.84rem;color:var(--muted);margin-top:1.4em;}
+.note b{color:var(--clay-deep);}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:2.4em;}
+@media(max-width:560px){ .cards{grid-template-columns:1fr;} header h1{font-size:1.6rem;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="in">
+    <div class="kick">دورة تدريبية · يومان · مؤسسة عبد الحميد شومان</div>
+    <h1>الذكاء الاصطناعي من الصفر إلى <span class="g">أدوات حقيقية</span></h1>
+    <p>أبعد من المحادثة: كيف تعمل فعليًا مع الذكاء الاصطناعي.</p>
+    <div class="meta">تقديم: موسى السوطري · ١٣–١٤ يونيو ٢٠٢٦</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="lead" style="color:var(--muted);">أهلًا بك! هذه صفحة مواد الدورة. كل ما تحتاجه هنا — افتح الكتيّب وانسخ البرومبتات مباشرة.</p>
+
+  <h2 class="sec">ابدأ من هنا</h2>
+  <div class="cards">
+    <a class="card full" href="workbook.html">
+      <div class="ic">📘</div>
+      <h3>كتيّب المشارك (تفاعلي)</h3>
+      <p>كل البرومبتات بالعربية والإنجليزية — مع زر «نسخ» لكل برومبت. هذا مرجعك الأساسي.</p>
+    </a>
+    <a class="card" href="cheat-sheet.html">
+      <div class="ic">⚡</div>
+      <h3>البطاقة المرجعية</h3>
+      <p>صفحة واحدة: أهم البرومبتات + المجاني/المدفوع.</p>
+    </a>
+    <a class="card" href="deck.html">
+      <div class="ic">🖥️</div>
+      <h3>شرائح الدورة</h3>
+      <p>العرض الكامل لليومين (للمراجعة).</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <b>نصيحة:</b> احفظ هذه الصفحة في هاتفك — ستعود إليها كلما أردت برومبتًا جاهزًا. القاعدة الذهبية: كلما زاد السياق، تحسّنت النتيجة.
+  </div>
+
+  <footer>© ٢٠٢٦ — أعدّها موسى السوطري · صُمّمت لتبقى وتُحدّث</footer>
+</div>
+</body>
+</html>

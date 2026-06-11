@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقة مرجعية · الذكاء الاصطناعي من الصفر إلى أدوات حقيقية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2EFE7;--ink:#1C1A17;--muted:#6B675E;--line:#CFC8B8;--card:#FCFBF7;--clay:#D97757;--clay-deep:#BD5D3A;--amber:#E8A86A;--free:#3E8E5A;--pro:#2F77C0;--max:#8A63B8;--font:'IBM Plex Sans Arabic',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;--grad:linear-gradient(120deg,var(--clay),var(--amber));}
+*{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.4;}
+.sheet{max-width:800px;margin:0 auto;padding:24px 26px;}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid transparent;border-image:var(--grad) 1;padding-bottom:8px;margin-bottom:12px;}
+.top h1{font-size:1.3rem;margin:0;} .top h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.top .s{font-size:.72rem;color:var(--muted);}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;}
+h2{font-size:.92rem;color:var(--clay-deep);margin:.6em 0 .3em;display:flex;align-items:center;gap:.4em;}
+.p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:.4em 0;}
+.p .t{font-weight:600;font-size:.78rem;color:var(--clay-deep);margin-bottom:.2em;}
+.p code{font-family:var(--mono);font-size:.72rem;color:var(--ink);white-space:pre-wrap;display:block;}
+.pill{display:inline-flex;align-items:center;gap:.3em;padding:.1em .5em;border-radius:999px;font-size:.62rem;font-weight:600;color:#fff;}
+.pill::before{content:"";width:.45em;height:.45em;border-radius:50%;background:rgba(255,255,255,.9);}
+.pill.free{background:var(--free);} .pill.pro{background:var(--pro);} .pill.max{background:var(--max);}
+table{width:100%;border-collapse:collapse;font-size:.72rem;}
+th,td{border-bottom:1px solid var(--line);padding:.34em .4em;text-align:right;}
+thead th{background:var(--clay);color:#fff;}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.74rem;}
+.mini b{color:var(--clay-deep);}
+ul{margin:.2em 0;padding-right:1.1em;font-size:.74rem;} li{margin:.15em 0;}
+.foot{margin-top:12px;text-align:center;font-size:.68rem;color:var(--muted);border-top:1px solid var(--line);padding-top:6px;}
+@media print{ body{background:#fff;} .sheet{padding:6mm;max-width:100%;} @page{size:A4;margin:8mm;} }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <h1>بطاقة مرجعية — <span class="g">الذكاء الاصطناعي العملي</span></h1>
+    <div class="s">تقديم: موسى السوطري · Claude + ChatGPT</div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>⭐ أهم البرومبتات</h2>
+      <div class="p"><div class="t">خطّط مع الذكاء</div><code>ساعدني أخطّط قبل أن نبدأ. هدفي: [...]. الجمهور: [...]. ما لديّ: [...]. اقترح الخطوات ومعيار الجودة، ثم اسألني عمّا ينقصك.</code></div>
+      <div class="p"><div class="t">دعه يكتب البرومبت (ميتا)</div><code>اكتب لي أفضل برومبت للحصول على [النتيجة]، ثم نفّذه مباشرة.</code></div>
+      <div class="p"><div class="t">تحقّق من العمل</div><code>راجع إجابتك: ما الذي قد يكون خاطئًا؟ اذكر مصادرك، وحدّد ما يحتاج تحقّقًا بشريًا.</code></div>
+      <div class="p"><div class="t">ابنِ موقعًا (Artifact)</div><code>ابنِ صفحة ويب واحدة (HTML) كـ Artifact. الغرض: [...]. الأقسام: [...]. الأسلوب: [...]. اجعلها متجاوبة.</code></div>
+    </div>
+
+    <div>
+      <h2>💳 مجاني أم مدفوع؟</h2>
+      <div class="mini">
+        <span class="pill free">مجاني</span> المحادثة، Artifacts، الملفات، الموصّلات، المهارات.<br>
+        <span class="pill pro">Pro ٢٠$</span> Cowork، Projects، الروتينات، Dispatch.<br>
+        <span class="pill max">Max</span> استخدام أكبر فقط — <b>ليست ميزات جديدة</b>.
+      </div>
+
+      <h2>🔁 Claude ↔ ChatGPT</h2>
+      <table>
+        <thead><tr><th>القدرة</th><th>Claude</th><th>ChatGPT</th></tr></thead>
+        <tbody>
+          <tr><td>مساحة دائمة</td><td>Projects</td><td>GPTs</td></tr>
+          <tr><td>ربط أدواتك</td><td>Connectors</td><td>Connectors</td></tr>
+          <tr><td>تنفيذ مهام</td><td>Cowork</td><td>Agent</td></tr>
+          <tr><td>جدولة</td><td>Routines</td><td>Tasks</td></tr>
+          <tr><td>بناء تفاعلي</td><td>Artifacts</td><td>Canvas</td></tr>
+        </tbody>
+      </table>
+
+      <h2>✅ تذكّر</h2>
+      <ul>
+        <li>وجّه الذكاء، لا تكتفِ بالدردشة.</li>
+        <li>كلما زاد السياق، تحسّنت النتيجة.</li>
+        <li>راجِع دائمًا — مساعد ذكي لا مصدر نهائي.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">أنت الآن أبعد من المحادثة — الكتيّب الكامل بالعربية والإنجليزية متوفّر عبر رمز QR / الرابط.</div>
+</div>
+</body>
+</html>
